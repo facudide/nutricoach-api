@@ -127,3 +127,21 @@ export const changePricingSchema = Joi.object({
 export const hireTrainerSchema = Joi.object({
     trainerId: Joi.string().hex().length(24).required()
 });
+
+export const googleLoginSchema = Joi.object({
+    credential: Joi.string().required().messages({
+        'string.base': 'El token de Google debe ser un texto.',
+        'string.empty': 'El token de Google es obligatorio.',
+        'any.required': 'El token de Google es obligatorio.'
+    })
+});
+
+export const completeProfileSchema = Joi.object({
+    age: Joi.number().integer().min(0).max(120).required().messages({
+        'number.base': 'La edad debe ser un número.',
+        'number.integer': 'La edad debe ser un número entero.',
+        'number.min': 'La edad no puede ser negativa.',
+        'number.max': 'La edad no puede ser mayor a {#limit}.',
+        'any.required': 'La edad es obligatoria.'
+    })
+});

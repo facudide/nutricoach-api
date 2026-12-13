@@ -1,6 +1,9 @@
 import { isValidObjectId } from "mongoose";
 import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
+import { OAuth2Client } from "google-auth-library";
+
+const googleClient = new OAuth2Client();
 
 export const addUserService = async (userData) => {
     if (!userData) {
@@ -200,3 +203,86 @@ export const updateProfileImageService = async (userId, imageURL) => {
 
 
 
+
+
+// genera un username a partir del mail (parte antes del @) y le agrega un número si ya existe
+const generateUsername = async (email) => {
+    let base = email.split("@")[0].replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 24);
+    if (base.length < 3) {
+        base = "user" + base;
+    }
+    let username = base;
+    let counter = 1;
+    while (await User.findOne({ username })) {
+        username = base + counter;
+        counter++;
+    }
+    return username;
+}
+
+export const googleLoginService = async (credential) => {
+    if (!process.env.GOOGLE_CLIENT_ID) {
+        const error = new Error("El login con Google no está configurado");
+        error.status = 500;
+        throw error;
+    }
+    let payload;
+    try {
+        // verifica firma, vencimiento y que el token sea para NUESTRA app (audience)
+        const ticket = await googleClient.verifyIdToken({ idToken: credential, audience: process.env.GOOGLE_CLIENT_ID });
+        payload = ticket.getPayload();
+    } catch (err) {
+        const error = new Error("Token de Google inválido");
+        error.status = 401;
+        throw error;
+    }
+    if (!payload || !payload.email || !payload.email_verified) {
+        const error = new Error("La cuenta de Google no tiene el email verificado");
+        error.status = 401;
+        throw error;
+    }
+
+    const email = payload.email.toLowerCase();
+    let user = await User.findOne({ email });
+    if (user) {
+        if (user.googleId && user.googleId !== payload.sub) {
+            const error = new Error("Este email está vinculado a otra cuenta de Google");
+            error.status = 409;
+            throw error;
+        }
+        if (!user.googleId) {
+            // el usuario ya existía con usuario/contraseña: le vinculamos Google
+            user.googleId = payload.sub;
+            await user.save();
+        }
+        return user;
+    }
+
+    user = new User({
+        name: payload.given_name || payload.name || "Usuario",
+        surname: payload.family_name || "-",
+        email,
+        username: await generateUsername(email),
+        googleId: payload.sub,
+        role: "client",
+    });
+    await user.save();
+    return user;
+}
+
+export const completeProfileService = async (userId, age) => {
+    const user = await User.findById(userId);
+    if (!user) {
+        const error = new Error("Usuario no encontrado");
+        error.status = 404;
+        throw error;
+    }
+    if (user.age !== undefined && user.age !== null) {
+        const error = new Error("El perfil ya está completo");
+        error.status = 409;
+        throw error;
+    }
+    user.age = age;
+    await user.save();
+    return user;
+}

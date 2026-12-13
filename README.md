@@ -19,6 +19,7 @@ Proyecto del **Obligatorio de Desarrollo Full Stack** (Universidad ORT Uruguay).
 ## Funcionalidades
 
 - Registro y login con JWT (el token dura 1 h) y `GET /users/me` para recuperar la sesión.
+- Login con Google: el front manda el ID token y la API lo verifica con `google-auth-library`; si es la primera vez se crea un cliente y después se le pide la edad (`PATCH /users/completeProfile`).
 - Autorización por rol en cada ruta (`client`, `trainer`, `admin`).
 - **Recetas** (clientes): CRUD, alta y baja de alimentos, cálculo automático de macros totales, filtros y paginación.
   - Búsqueda de alimentos en USDA con macros cada 100 g.
@@ -67,6 +68,7 @@ Queda escuchando en `http://localhost:3000`. Todas las rutas van bajo `/v1`.
 | Variable | Para qué |
 |---|---|
 | `PORT` | Puerto local (por defecto 3000) |
+| `GOOGLE_CLIENT_ID` | Client ID de OAuth (tipo Web) de Google Cloud, el mismo que usa el front |
 | `JWT_SECRET` | Secreto para firmar los tokens |
 | `SALTING_ROUNDS` | Rondas de bcrypt (por ejemplo 10) |
 | `MONGO_URI` | Cadena de conexión a MongoDB |
@@ -81,8 +83,8 @@ Todo salvo `/v1/auth/*` requiere el header `Authorization: Bearer <token>`.
 
 | Recurso | Rutas principales |
 |---|---|
-| Auth | `POST /auth/register` · `POST /auth/login` |
-| Users | `GET /users/me` · `GET /users/trainers` · `GET /users/myClients` · `PATCH /users/plan` · `PATCH /users/hireTrainer` · `PATCH /users/profilePicture` · `PATCH /users/changePricing` · `POST /users/createUser` |
+| Auth | `POST /auth/register` · `POST /auth/login` · `POST /auth/google` |
+| Users | `GET /users/me` · `GET /users/trainers` · `GET /users/myClients` · `PATCH /users/completeProfile` · `PATCH /users/plan` · `PATCH /users/hireTrainer` · `PATCH /users/profilePicture` · `PATCH /users/changePricing` · `POST /users/createUser` |
 | Categories | `GET /categories` · `POST /categories` · `PATCH /categories/:id` · `DELETE /categories/:id` |
 | Recipes | `GET /recipes` · `GET /recipes/:id` · `POST /recipes` · `POST /recipes/createWithAi` · `PATCH /recipes/:id` · `DELETE /recipes/:id` · `POST /recipes/:id/foods` · `DELETE /recipes/:recipeId/foods/:foodItemId` · `GET /recipes/searchFood?query=` |
 | Exercises | `GET /exercises` · `GET /exercises/:id` · `POST /exercises` · `PATCH /exercises/:id` · `DELETE /exercises/:id` |

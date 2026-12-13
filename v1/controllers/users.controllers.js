@@ -1,4 +1,4 @@
-import { getAllTrainersService, getMyClientsService, changePlanService, hireTrainerService, changeTrainerPricingService, updateProfileImageService,addUserService, getMeService } from "../services/users.services.js"
+import { getAllTrainersService, getMyClientsService, changePlanService, hireTrainerService, changeTrainerPricingService, updateProfileImageService,addUserService, getMeService, completeProfileService } from "../services/users.services.js"
 import { formatUser } from "../utils/user.utils.js";
 import { runMulterSingle } from "../utils/multer.util.js";
 import { uploadBufferToCloudinary } from "../utils/cloudinary.util.js";
@@ -101,4 +101,14 @@ export const changeTrainerPricing = async (req, res, next) => {
    }
 
 
+}
+
+export const completeProfile = async (req, res, next) => {
+   try {
+      const { age } = req.validatedBody;
+      const updatedUser = await completeProfileService(req.user.id, age);
+      res.status(200).json({ message: "Perfil completado exitosamente", user: formatUser(updatedUser) });
+   } catch (error) {
+      next(error);
+   }
 }
