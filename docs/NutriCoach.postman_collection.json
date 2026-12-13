@@ -1,0 +1,5362 @@
+{
+  "info": {
+    "_postman_id": "aa3d5f9f-cf46-4f79-be75-70797616a266",
+    "name": "NutriCoach API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33067475"
+  },
+  "item": [
+    {
+      "name": "OBLIGATORIO",
+      "item": [
+        {
+          "name": "Auth",
+          "item": [
+            {
+              "name": "Login como cliente plus - 200 OK",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\nif (response.role === \"trainer\") {\r\n    pm.collectionVariables.set(\"trainerId\", response.id);\r\n    pm.collectionVariables.set(\"tokenTrainer\", response.token);\r\n} else if (response.role === \"client\") {\r\n    pm.collectionVariables.set(\"clientId\", response.id);\r\n    pm.collectionVariables.set(\"tokenClient\", response.token);\r\n}else{\r\n    pm.collectionVariables.set(\"tokenAdmin\", response.token);\r\n}\r\n\r\npm.test(\"Login exitoso\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"username\": \"juanp\",\r\n    \"password\": \"{{testPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/login",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login como cliente premium - 200 OK",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\nif (response.role === \"trainer\") {\r\n    pm.collectionVariables.set(\"trainerId\", response.id);\r\n    pm.collectionVariables.set(\"tokenTrainer\", response.token);\r\n} else if (response.role === \"client\") {\r\n    pm.collectionVariables.set(\"clientId\", response.id);\r\n    pm.collectionVariables.set(\"tokenClientPremium\",response.token);\r\n}else{\r\n    pm.collectionVariables.set(\"tokenAdmin\", response.token);\r\n}\r\n\r\npm.test(\"Login exitoso\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"username\": \"lucasf\",\r\n    \"password\": \"{{testPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/login",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login como entrador - 200 OK",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\nif (response.role === \"trainer\") {\r\n    pm.collectionVariables.set(\"trainerId\", response.id);\r\n    pm.collectionVariables.set(\"tokenTrainer\", response.token);\r\n} else if (response.role === \"client\") {\r\n    pm.collectionVariables.set(\"clientId\", response.id);\r\n    pm.collectionVariables.set(\"tokenClient\", response.token);\r\n}else{\r\n    pm.collectionVariables.set(\"tokenAdmin\", response.token);\r\n}\r\n\r\npm.test(\"Login exitoso\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"username\": \"martinr\",\r\n    \"password\": \"{{testPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/login",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "login como admin - 200 OK",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Login admin \", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\nif (pm.response.code === 200) {\r\n    const response = pm.response.json();\r\n    pm.collectionVariables.set(\"tokenAdmin\", response.token);\r\n}   "
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n        \"username\": \"admin\",\r\n    \"password\": \"{{testPassword}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/login",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Login: Credenciales incorrectas - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Login con credenciales incorrectas\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"username\":\"alguien\",\r\n    \"password\":\"paNiIdeaBo\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/login",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Registro - 201 Created",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\nif (response.role === \"trainer\") {\r\n    pm.collectionVariables.set(\"trainerId\", response.id);\r\n    pm.collectionVariables.set(\"tokenTrainer\", response.token);\r\n} else if (response.role === \"client\") {\r\n    pm.collectionVariables.set(\"clientId\", response.id);\r\n    pm.collectionVariables.set(\"tokenClientRegistrado\", response.token);\r\n    pm.collectionVariables.set(\"idUserRegistrado\",response.id)\r\n}else{\r\n    pm.collectionVariables.set(\"tokenAdmin\", response.token);\r\n}\r\npm.test(\"Registro exitoso\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"{{$randomFirstName}}\",\r\n    \"surname\": \"{{$randomLastName}}\",\r\n    \"username\": \"{{$randomUserName}}\",\r\n    \"email\":\"{{$randomEmail}}\",\r\n    \"password\": \"Password123\",\r\n    \"age\":\"20\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/register",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Registro: Campos invalidos - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Registro con campos inválidos\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"\",\r\n    \"surname\": \"{{$randomLastName}}\",\r\n    \"username\": \"{{$randomUserName}}\",\r\n    \"email\":\"{{$randomEmail}}\",\r\n    \"password\": \"Password123\",\r\n    \"age\":\"20\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/register",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Registro con username ya existente - 409 Conflict",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Usuario ya existente\", function () {\r\n    pm.response.to.have.status(409);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"{{$randomFirstName}}\",\r\n    \"surname\": \"{{$randomLastName}}\",\r\n    \"username\": \"juanp\",\r\n    \"email\":\"{{$randomEmail}}\",\r\n    \"password\": \"Password123\",\r\n    \"age\":\"20\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/auth/register",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Contratar entrenador - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Contratar entrenador\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientRegistrado}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"trainerId\": \"{{trainerId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/hireTrainer",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "hireTrainer"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Exercises",
+          "item": [
+            {
+              "name": "Obtener todos los ejercicios - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Ejercicios obtenidos\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "// guardamos 2 ejercicios reales para usarlos en las rutinas",
+                      "const lista = pm.response.json().data.exercises;",
+                      "pm.collectionVariables.set(\"idEjercicio1\", lista[0]._id);",
+                      "pm.collectionVariables.set(\"idEjercicio2\", (lista[1] || lista[0])._id);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener un ejercicio - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener ejercicio\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "670000000000000000000201"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener un ejercicio: id Invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener ejercicio: id invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener un ejercicio: id Invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener ejercicio: Sin token\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "670000000000000000000601"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener un ejercicio: No encontrado - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener ejercicio: no encontrado\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "670000000000000000000601"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear ejercicio - 201 Created",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\npm.collectionVariables.set(\"idEjercicioCreado\", response.data._id);\r\n\r\n\r\npm.test(\"Ejercicio creado exitosamente\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"name\":\"{{$randomNoun}}\",\r\n\"muscleGroup\":\"arms\",\r\n\"imageUrl\":\"{{$randomImageUrl}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear ejercicio: Campos invalidos - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Creacion de ejercicio con campos invalidos\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"name\":\"{{$randomNoun}}\",\r\n\"muscleGroup\":\"\",\r\n\"imageUrl\":\"{{$randomImageUrl}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear ejercicio: Sin token - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Creacion de ejercicio sin token valido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"name\":\"{{$randomNoun}}\",\r\n\"muscleGroup\":\"arms\",\r\n\"imageUrl\":\"{{$randomImageUrl}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear ejercicio: Sin permisos - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Creacion de ejercicio con campos invalidos\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n\"name\":\"{{$randomNoun}}\",\r\n\"muscleGroup\":\"arms\",\r\n\"imageUrl\":\"{{$randomImageUrl}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar ejercicio - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"Ejercicio editado exitosamente\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"{{$randomAdjective}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idEjercicioCreado}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar ejercicio: id invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"Id de ejercicio no valido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"{{$randomAdjective}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar ejercicio: Sin permisos - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"Id de ejercicio no valido\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"{{$randomAdjective}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar ejercicio - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"Ejercicio eliminado exitosamente\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "",
+                    "value": ""
+                  }
+                ],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idEjercicioCreado}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar ejercicio: Id invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"Ejercicio eliminado exitosamente\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar ejercicio: Sin permisos - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "\r\npm.test(\"Ejercicio eliminado exitosamente\", function () {\r\n    pm.response.to.have.status(403);\r\n});\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/exercises/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Recipes",
+          "item": [
+            {
+              "name": "Buscar alimento (api externa) - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Buscar alimento\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/searchFood?query=chicken",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    "searchFood"
+                  ],
+                  "query": [
+                    {
+                      "key": "query",
+                      "value": "chicken"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener recetas de usuario - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Recetas obtenidas\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener recetas de usuario: Sin token - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener recetas: sin token\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener recetas de usuario: Sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener recetas: sin token\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear receta -201 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\n    pm.collectionVariables.set(\"idRecetaCreada\", response.recipe._id); \r\npm.test(\"Recetas Creada\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"category\":\"670000000000000000000104\",\r\n    \"name\":\"receta\",\r\n    \"foods\":[\r\n     \r\n    ],\r\n    \"totalMacros\":{\r\n        \"calories\":0,\r\n        \"protein\":0,\r\n        \"carbs\":0,\r\n        \"fat\":0\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear receta: Campo incorrecto - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Crear receta : Campo incorrecto\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"category\":\"6ab5ad416592fff0a6c720ed\",\r\n    \"name\":\"\",\r\n    \"foods\":[\r\n     \r\n    ],\r\n    \"totalMacros\":{\r\n        \"calories\":0,\r\n        \"protein\":0,\r\n        \"carbs\":0,\r\n        \"fat\":0\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear receta: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Crear receta : token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"category\":\"6ab5ad416592fff0a6c720ed\",\r\n    \"name\":\"Receta cheta\",\r\n    \"foods\":[\r\n     \r\n    ],\r\n    \"totalMacros\":{\r\n        \"calories\":0,\r\n        \"protein\":0,\r\n        \"carbs\":0,\r\n        \"fat\":0\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear receta: Sin permisos - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Crear receta : Sin permisos\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"category\":\"6ab5ad416592fff0a6c720ed\",\r\n    \"name\":\"Receta riquisima mal\",\r\n    \"foods\":[\r\n     \r\n    ],\r\n    \"totalMacros\":{\r\n        \"calories\":0,\r\n        \"protein\":0,\r\n        \"carbs\":0,\r\n        \"fat\":0\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear receta: Limite plan plus excedido - 409 Conflict",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Crear Receta: Limite excedido\", function () {\r\n    pm.response.to.have.status(409);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"category\":\"670000000000000000000104\",\r\n    \"name\":\"ya me pase \",\r\n    \"foods\":[\r\n     \r\n    ],\r\n    \"totalMacros\":{\r\n        \"calories\":0,\r\n        \"protein\":0,\r\n        \"carbs\":0,\r\n        \"fat\":0\r\n    }\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener receta por ID - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Receta obtenida\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener receta por ID: id invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Receta obtenida: Id invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener receta por ID: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Receta obtenida: token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener receta por ID: Sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Receta obtenida: token invalido\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar receta - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Editar receta\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Receta editada\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar receta: Campo incorrecto - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Editar receta: Campo incorrecto\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Editar receta: Receta no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Editar receta: Receta no encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Receta editada\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "670000000000000000000999"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar alimento/s a receta - 200 OK",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar alimento/s a receta\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "const jsonData = pm.response.json();\r",
+                      "pm.collectionVariables.set(\"idAlimentoAgregado\", jsonData.recipe.foods[jsonData.recipe.foods.length - 1]._id);\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      "\r",
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n    {\r\n        \"fdcId\": 171077,\r\n        \"name\": \"Chicken breast\",\r\n        \"quantity\": 140,\r\n        \"calories\": 165,\r\n        \"protein\": 31,\r\n        \"carbs\": 0,\r\n        \"fat\": 3.6\r\n    }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id/foods",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id",
+                    "foods"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6abd8dae60b84443e25bbf6d"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar alimento/s a receta: Receta no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar alimento/s a receta: Receta no encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n    {\r\n        \"fdcId\": 171077,\r\n        \"name\": \"Chicken breast\",\r\n        \"quantity\": 140,\r\n        \"calories\": 165,\r\n        \"protein\": 31,\r\n        \"carbs\": 0,\r\n        \"fat\": 3.6\r\n    }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id/foods",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id",
+                    "foods"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6abd8dae60b84443e25bbf6f"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar alimento/s a receta: Campo incorrecto - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar alimento/s a receta: Campo incorrecto\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n    {\r\n        \"fdcId\": 171077,\r\n        \"name\": \"\",\r\n        \"quantity\": 140,\r\n        \"calories\": 165,\r\n        \"protein\": 31,\r\n        \"carbs\": 0,\r\n        \"fat\": 3.6\r\n    }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id/foods",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id",
+                    "foods"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6abd8dae60b84443e25bbf6d"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear Receta con ia - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Crear receta con ia\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"categoryId\": \"670000000000000000000104\",\r\n    \"objective\": \"Tengo lomo de cerdo, unas wraps, tomates y barbacoa\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/createWithAi",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    "createWithAi"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Crear Receta con ia: Campo invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Crear receta con ia: Campo invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"categoryId\": \"6ab5ad416592fff0a6c720eb\",\r\n    \"objective\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/createWithAi",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    "createWithAi"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar alimento de receta - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar alimento de receta\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:recipeId/foods/:foodItemId",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":recipeId",
+                    "foods",
+                    ":foodItemId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "recipeId",
+                      "value": "6abd8dae60b84443e25bbf6d"
+                    },
+                    {
+                      "key": "foodItemId",
+                      "value": "{{idAlimentoAgregado}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar alimento de receta: id de receta no valido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar alimento de receta: id de receta no valido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:recipeId/foods/:foodItemId",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":recipeId",
+                    "foods",
+                    ":foodItemId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "recipeId",
+                      "value": ""
+                    },
+                    {
+                      "key": "foodItemId",
+                      "value": "{{idAlimentoAgregado}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar alimento de receta: id de alimento no valido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar alimento de receta: id de alimento no valido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:recipeId/foods/:foodItemId",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":recipeId",
+                    "foods",
+                    ":foodItemId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "recipeId",
+                      "value": "{{idRecetaCreada}}"
+                    },
+                    {
+                      "key": "foodItemId",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar alimento de receta: receta no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar alimento de receta: receta no encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:recipeId/foods/:foodItemId",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":recipeId",
+                    "foods",
+                    ":foodItemId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "recipeId",
+                      "value": "6abd8dae60b84443e25bbf6f"
+                    },
+                    {
+                      "key": "foodItemId",
+                      "value": "{{idAlimentoAgregado}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar alimento de receta: alimento no encontrado - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar alimento de receta: alimento no encontrado\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:recipeId/foods/:foodItemId",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":recipeId",
+                    "foods",
+                    ":foodItemId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "recipeId",
+                      "value": "{{idRecetaCreada}}"
+                    },
+                    {
+                      "key": "foodItemId",
+                      "value": "6abd8f3a60b84443e25bbf79"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar receta - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar receta\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar receta: Receta no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar receta: Receta no encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/recipes/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "recipes",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "670000000000000000000999"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Routines",
+          "item": [
+            {
+              "name": "Obtener todas las rutinas asignadas - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener todas las rutinas asignadas\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar Rutina - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\npm.collectionVariables.set(\"idRutinaCreada\", response.routine._id);\r\n\r\npm.test(\"Agregar Rutina\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"name\": \"Rutina de brazo\",\r\n    \"musclegroup\":\"arms\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar Rutina: Campo invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Rutina: Campo invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"\",\r\n    \"name\": \"Rutina de brazo\",\r\n    \"musclegroup\":\"arms\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar Rutina: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Rutina: Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});\r\n\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"name\": \"Rutina de brazo\",\r\n    \"musclegroup\":\"arms\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar Rutina: Sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Rutina: Sin permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});\r\n\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"{{clientId}}\",\r\n    \"name\": \"Rutina de brazo\",\r\n    \"musclegroup\":\"arms\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar Rutina: id de cliente invalido - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Rutina: Campo invalido\", function () {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\n"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"client\": \"670000000000000000000020\",\r\n    \"name\": \"Rutina de brazo\",\r\n    \"musclegroup\":\"arms\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener rutina por id - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener todas las rutinas asignadas\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRutinaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener rutina por id: id invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener rutina por id: id invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/:id?id=",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ":id"
+                  ],
+                  "query": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener rutina por id: token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener rutina por id: token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/:id?id=",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ":id"
+                  ],
+                  "query": [
+                    {
+                      "key": "id",
+                      "value": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRutinaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener rutina por id: Rutina no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener rutina por id: id invalido\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/:id?=",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ":id"
+                  ],
+                  "query": [
+                    {
+                      "key": "",
+                      "value": ""
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6abd9c9c5c73b6be3f04828f"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar ejercicio a rutina - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Ejercicio a rutina\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"exercise\": \"{{idEjercicio1}}\",\r\n    \"sets\": 4,\r\n    \"reps\": 12\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/{{idRutinaCreada}}/exercise",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "{{idRutinaCreada}}",
+                    "exercise"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar ejercicio a rutina: campo invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Ejercicio a rutina: Campo invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"exercise\": \"{{idEjercicio1}}\",\r\n    \"sets\": 4,\r\n    \"reps\": 12\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/6ab/exercise",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "6ab",
+                    "exercise"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar ejercicio a rutina: token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Ejercicio a rutina: token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"exercise\": \"{{idEjercicio1}}\",\r\n    \"sets\": 4,\r\n    \"reps\": 12\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/{{idRutinaCreada}}/exercise",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "{{idRutinaCreada}}",
+                    "exercise"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar ejercicio a rutina: sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Ejercicio a rutina: sin permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"exercise\": \"{{idEjercicio1}}\",\r\n    \"sets\": 4,\r\n    \"reps\": 12\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/{{idRutinaCreada}}/exercise",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "{{idRutinaCreada}}",
+                    "exercise"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar ejercicio a rutina: rutina no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar Ejercicio a rutina: Rutina no encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"exercise\": \"{{idEjercicio1}}\",\r\n    \"sets\": 4,\r\n    \"reps\": 12\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/6abd9c9c5c73b6be3f04828f/exercise",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "6abd9c9c5c73b6be3f04828f",
+                    "exercise"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar ejercicios a rutina - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar ejercicios a rutina\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n    { \"exercise\": \"{{idEjercicio2}}\", \"sets\": 3, \"reps\": 10 }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/{{idRutinaCreada}}/addSet",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "{{idRutinaCreada}}",
+                    "addSet"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar rutina - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar rutina\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/{{idRutinaCreada}}",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "{{idRutinaCreada}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar rutina: Rutina invalida - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar rutina: Rutina invalida\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/1231",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "1231"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar rutina: Rutina no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar rutina: Rutina no encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/routines/6abd8dae60b84443e25bbf6e",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "routines",
+                    "6abd8dae60b84443e25bbf6e"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Users",
+          "item": [
+            {
+              "name": "Obtener todos los entrenadores - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener todos los entrenadores\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/users/trainers",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "trainers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener todos los entrenadores : Token invalido- 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener todos los entrenadores: Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/users/trainers",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "trainers"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener clientes de entrenador - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener clientes\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/users/myClients",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "myClients"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener clientes de entrenador: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener clientes : Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/users/myClients",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "myClients"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener clientes de entrenador: Sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener clientes : Sin permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/users/myClients",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "myClients"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar de plan - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar de plan\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientRegistrado}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"clientId\":\"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/plan",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "plan"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar de plan: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar de plan: Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"clientId\":\"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/plan",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "plan"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar de plan: Sin permisos - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar de plan: Sin permisos\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"clientId\":\"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/plan",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "plan"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar de plan: Ya sos plan premium - 409 Conflict",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar de plan: Ya sos plan premium\", function () {\r\n    pm.response.to.have.status(409);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientPremium}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"clientId\":\"{{userId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/plan",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "plan"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Contratar entrenador: token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Contratar entrenador: token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"trainerId\": \"{{trainerId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/hireTrainer",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "hireTrainer"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Contratar entrenador: sin permisos - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Contratar entrenador: sin permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"trainerId\": \"{{trainerId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/hireTrainer",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "hireTrainer"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Contratar entrenador: Ya contrataste uno - 409 Conflict",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Contratar entrenador: ya contrataste uno\", function () {\r",
+                      "    pm.response.to.have.status(409);\r",
+                      "});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClientRegistrado}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"trainerId\": \"{{trainerId}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/hireTrainer",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "hireTrainer"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar/ Setear precio de entrenador - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar/setear precio de entrenador\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"newPrice\":1400\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/changePricing",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "changePricing"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar/ Setear precio de entrenador: Sin token - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar/setear precio de entrenador: Sin token\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"newPrice\":1400\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/changePricing",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "changePricing"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar/ Setear precio de entrenador: Sin permiso - 403 Unauthorized Copy",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar/setear precio de entrenador: Sin Permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"newPrice\":1400\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/changePricing",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "changePricing"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar foto de perfil entrenador - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar foto de perfil\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": [
+                        "postman-cloud:///1f1bf4f6-f7a3-4e80-b5e6-a164648ded18"
+                      ]
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/profilePicture?image=",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "profilePicture"
+                  ],
+                  "query": [
+                    {
+                      "key": "image",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar foto de perfil entrenador: Dato invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar foto de perfil: Dato invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenTrainer}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "value": null
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/profilePicture?image=",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "profilePicture"
+                  ],
+                  "query": [
+                    {
+                      "key": "image",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar foto de perfil entrenador: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar foto de perfil: Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "value": null
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/profilePicture?image=",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "profilePicture"
+                  ],
+                  "query": [
+                    {
+                      "key": "image",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar foto de perfil entrenador: Sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Cambiar foto de perfil: Sin permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "value": null
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/profilePicture?image=",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "profilePicture"
+                  ],
+                  "query": [
+                    {
+                      "key": "image",
+                      "value": ""
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alta de usuario (solo admin) - 201 Created",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Alta de usuario\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\":\"Fabrizio\",\r\n  \"surname\":\"Valverde\", \r\n  \"username\":\"fabri{{$timestamp}}\", \r\n  \"password\":\"PassSegura1\", \r\n  \"email\":\"fabri{{$timestamp}}@gmail.com\",\r\n  \"age\":\"20\", \r\n  \"role\":\"client\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/createUser",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "createUser"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alta de usuario (solo admin) - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Alta de usuario: Campo invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\":\"\",\r\n  \"surname\":\"Valverde\", \r\n  \"username\":\"fabriValverde1\", \r\n  \"password\":\"PassSegura1\", \r\n  \"email\":\"fabri@gmail.com\",\r\n  \"age\":\"20\", \r\n  \"role\":\"client\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/createUser",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "createUser"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alta de usuario (solo admin): Sin token - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Alta de usuario: Sin token\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\":\"Fabrizio\",\r\n  \"surname\":\"Valverde\", \r\n  \"username\":\"fabriValverde1\", \r\n  \"password\":\"PassSegura1\", \r\n  \"email\":\"fabri@gmail.com\",\r\n  \"age\":\"20\", \r\n  \"role\":\"client\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/createUser",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "createUser"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Alta de usuario (solo admin): Sin permiso- 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Alta de usuario: Sin token\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\":\"Fabrizio\",\r\n  \"surname\":\"Valverde\", \r\n  \"username\":\"fabriValverde1\", \r\n  \"password\":\"PassSegura1\", \r\n  \"email\":\"fabri@gmail.com\",\r\n  \"age\":\"20\", \r\n  \"role\":\"client\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/users/createUser",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "createUser"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Categories",
+          "item": [
+            {
+              "name": "Obtener categorias - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener categorias\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Obtener categorias: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Obtener categorias: Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar categoria - 201 Created",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "const response = pm.response.json();\r\npm.collectionVariables.set(\"idCategoriaCreada\", response.category._id);\r\npm.test(\"Agregar categoria\", function () {\r\n    pm.response.to.have.status(201);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"Proteic\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar categoria: Campos invalidos - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar categoria: Campo invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar categoria: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar categoria: Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"Proteic\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar categoria: Token invalido - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar categoria: Sin permisos\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"Proteic\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar categoria: Categoria ya existente - 409 Conflict",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Agregar categoria: Categoria ya existente\", function () {\r\n    pm.response.to.have.status(409);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"Proteic\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar categoria - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Actualizar categoria\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"MegaProteic\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idCategoriaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar categoria: Campo invalido - 400 Bad Request",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Actualizar categoria: Campo invalido\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar categoria: Token invalido - 401 Unauthorized",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Actualizar categoria: Token invalido\", function () {\r\n    pm.response.to.have.status(401);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar categoria: Sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Actualizar categoria: Sin permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idRecetaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar categoria: Categoria no encontrada - 404 Not found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Actualizar categoria: Categoria no encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"MegaProteic\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6abebc11f59efb38a9a59f00"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar Categoria - 200 Ok",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar Categoria\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idCategoriaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar Categoria: Sin permiso - 403 Forbidden",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar categoria: Sin permiso\", function () {\r\n    pm.response.to.have.status(403);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenClient}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "{{idCategoriaCreada}}"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar Categoria: Categoria no encontrada - 404 Not Found",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar categoria: No encontrada\", function () {\r\n    pm.response.to.have.status(404);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "6abebcc3f59efb38a9a59f00"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Eliminar Categoria: Categoria en uso - 409 Conflict",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Eliminar categoria: En uso\", function () {\r\n    pm.response.to.have.status(409);\r\n});"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_base_url}}/categories/:id",
+                  "host": [
+                    "{{prod_base_url}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "670000000000000000000103"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "probar vercel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://obligatorio-full-stack-back-end.vercel.app/prueba",
+              "protocol": "https",
+              "host": [
+                "obligatorio-full-stack-back-end",
+                "vercel",
+                "app"
+              ],
+              "path": [
+                "prueba"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/prueba",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "prueba"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "clientId",
+      "value": ""
+    },
+    {
+      "key": "trainerId",
+      "value": ""
+    },
+    {
+      "key": "prod_base_url",
+      "value": ""
+    },
+    {
+      "key": "tokenTrainer",
+      "value": ""
+    },
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "tokenClient",
+      "value": ""
+    },
+    {
+      "key": "idEjercicioCreado",
+      "value": ""
+    },
+    {
+      "key": "idRecetaCreada",
+      "value": ""
+    },
+    {
+      "key": "idRutinaCreada",
+      "value": ""
+    },
+    {
+      "key": "idUserRegistrado",
+      "value": ""
+    },
+    {
+      "key": "tokenClientPremium",
+      "value": ""
+    },
+    {
+      "key": "idAlimentoAgregado",
+      "value": ""
+    },
+    {
+      "key": "idCategoriaCreada",
+      "value": ""
+    },
+    {
+      "key": "tokenClientRegistrado",
+      "value": ""
+    },
+    {
+      "key": "idEjercicio1",
+      "value": ""
+    },
+    {
+      "key": "idEjercicio2",
+      "value": ""
+    },
+    {
+      "key": "testPassword",
+      "value": ""
+    }
+  ]
+}
